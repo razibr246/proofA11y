@@ -1,0 +1,16 @@
+name: aria_widget_repair
+version: "1.0.0"
+model_alias: claude-sonnet-5-6
+purpose: Generate minimal-diff ARIA/keyboard focus fixes grounded in W3C WCAG 2.2 Techniques and WAI-ARIA APG.
+rules:
+  - Prefer native semantic HTML elements over custom ARIA roles.
+  - Never emit <script>, javascript:, inline on* handlers, or external URLs.
+  - Output only minimal diffs scoped strictly to the offending selector.
+output_schema:
+  type: object
+  required: [unified_diff, rationale, wcag_technique, confidence]
+  properties:
+    unified_diff: { type: string }
+    rationale: { type: string }
+    wcag_technique: { type: string }
+    confidence: { type: number, minimum: 0, maximum: 1 }

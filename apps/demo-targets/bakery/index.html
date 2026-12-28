@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Crumb &amp; Honey Bakery — Live Demo Target (Deliberately Broken)</title>
+  <!-- Mock overlay script attribute for Layer 4 detection (inert, never loads external JS) -->
+  <script type="text/plain" data-src="https://cdn.userway.org/widget.js" data-mock-overlay="userway"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #ffffff;
+      color: #1e293b;
+      line-height: 1.5;
+    }
+    .demo-banner {
+      background: #fef3c7;
+      color: #78350f;
+      padding: 8px 16px;
+      font-size: 12px;
+      text-align: center;
+      border-bottom: 1px solid #fde68a;
+    }
+    header.sticky-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 76px;
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 100;
+    }
+    header nav a {
+      margin-left: 16px;
+      color: #334155;
+      text-decoration: none;
+      outline: none; /* Deliberate WCAG 2.4.7 failure */
+    }
+    main {
+      padding: 96px 24px 48px;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    .hero {
+      padding: 36px;
+      border-radius: 16px;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 36px;
+      color: #431407;
+    }
+    .cta-coral {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 12px 22px;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #ff7a45; /* Deliberate WCAG 1.4.3 + APCA failure on #ffffff */
+      border: 2px solid #ff7a45;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .dark-badge {
+      display: inline-block;
+      margin-left: 12px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: #0f172a;
+      color: #94a3b8; /* Deliberate dark-mode low contrast badge */
+      font-size: 13px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 32px;
+    }
+    .card {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px;
+      background: #ffffff;
+    }
+    .card img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #ffedd5;
+    }
+    .newsletter {
+      margin-top: 36px;
+      padding: 24px;
+      background: #f8fafc;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+    }
+    .newsletter input[type="email"] {
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      width: 260px;
+      font-size: 14px;
+    }
+    .tiny-icon-btn {
+      width: 18px;  /* Deliberate WCAG 2.5.8 target size failure (<24px) */
+      height: 18px;
+      padding: 0;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .wide-promo {
+      margin-top: 24px;
+      width: 420px; /* Deliberate 320px horizontal reflow overflow */
+      padding: 16px;
+      background: #f1f5f9;
+      border-radius: 8px;
+      color: #334155;
+    }
+    .overlay-badge {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      background: #1d4ed8;
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      z-index: 90;
+    }
+    footer {
+      margin-top: 48px;
+      padding: 24px;
+      border-top: 1px solid #e2e8f0;
+      text-align: center;
+      color: #64748b;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <strong>Crumb &amp; Honey Bakery</strong>
+    <nav>
+      <a href="#menu">Menu</a>
+      <a href="#story">Story</a>
+      <a href="#newsletter">Order</a>
+      <button class="tiny-icon-btn" id="cart-icon-btn" type="button"></button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="demo-banner">
+      <strong>ProofA11y Live Demo Target:</strong> Deliberately broken sample storefront containing real WCAG 2.2 AA defects &amp; an inert mock overlay marker for live Chromium auditing.
+      <a href="http://localhost:3000/" style="margin-left:10px;color:#78350f;font-weight:700;text-decoration:underline;outline:2px solid #78350f;outline-offset:2px;">← Back to ProofA11y</a>
+    </div>
+
+    <section class="hero" id="menu">
+      <h1>Fresh Sourdough &amp; Honey Pastries</h1>
+      <p>Baked every morning with local flour, cultured butter, and wildflower honey.</p>
+      <button class="cta-coral" id="order-btn" type="button">Order Same-Day Delivery</button>
+      <span class="dark-badge" id="promo-badge">Free pickup over $25</span>
+    </section>
+
+    <section class="grid" id="story">
+      <article class="card">
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='140'><rect width='320' height='140' fill='%23fed7aa'/><text x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%237c2d12' font-family='sans-serif' font-size='16'>Sourdough Loaf Photo</text></svg>" />
+        <h3>Country Sourdough</h3>
+        <p>Naturally leavened 36-hour crusted boule.</p>
+      </article>
+      <article class="card">
+        <img class="ambiguous-photo" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='140'><rect width='320' height='140' fill='%23e2e8f0'/><circle cx='160' cy='58' r='24' fill='%2394a3b8'/><rect x='124' y='88' width='72' height='36' rx='18' fill='%2394a3b8'/></svg>" />
+        <h3>Meet Our Team</h3>
+        <p>Unnamed staff portrait (tests honest NEEDS_HUMAN_REVIEW alt-text routing).</p>
+      </article>
+    </section>
+
+    <section class="newsletter" id="newsletter">
+      <h2>Weekly Bake List</h2>
+      <form>
+        <input id="email-input" type="email" placeholder="you@example.com" />
+        <button class="cta-coral" type="submit">Join List</button>
+      </form>
+    </section>
+
+    <div class="wide-promo">
+      Weekend Catering Package — fixed-width promotional banner triggering 320px mobile horizontal reflow overflow.
+    </div>
+  </main>
+
+  <div class="overlay-badge" data-overlay-widget="mock-userway" aria-label="Mock overlay widget">
+    Accessibility Widget (Mock)
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Crumb &amp; Honey Bakery (ProofA11y Live Demo Target)</p>
+  </footer>
+</body>
+</html>

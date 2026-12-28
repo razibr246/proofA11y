@@ -1,0 +1,15 @@
+name: source_map_repair
+version: "1.0.0"
+model_alias: claude-sonnet-5-6
+purpose: Map rendered DOM violations to repository component source slices (HTML/JSX/Shopify Liquid).
+rules:
+  - Read-only analysis; never execute shell commands or modify unrelated files.
+  - Output minimal patch proposals validated by the monotonic shadow-browser gate.
+output_schema:
+  type: object
+  required: [target_file, patch_format, unified_diff, confidence]
+  properties:
+    target_file: { type: string }
+    patch_format: { type: string }
+    unified_diff: { type: string }
+    confidence: { type: number, minimum: 0, maximum: 1 }
